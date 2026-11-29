@@ -1,28 +1,41 @@
 # AirML
-# Previsione del prezzo e dell'occupancy degli AirBnb in Italia
-**Progetto di Programmazione di applicazioni Data Intensive A.A. 2025-2026**
 
-**Realizzato da:** Matteo Ceccarelli, Alessandro Porcheddu, Nicolas Tazzieri, Matteo Todeschi
+Predicting the nightly price and the occupancy of Airbnb listings in Italian cities, plus a small web app to play with the models.
+
+![AirML demo](docs/demo.gif)
+
+**Live demo:** https://airml.0xpuddu.com/dashboard
+
+## What's in here
+
+- `main.ipynb`: the main part of the project, where most of the work lives.
+- `calendar_feature_engineering.ipynb`: the steps we used to extract data from `calendars.csv`.
+- `web-app/`: FastAPI backend serving the exported models + a React/Vite/Tailwind dashboard. Pick a city, describe the place, get a price and a month-by-month occupancy estimate. Running it without Docker is explained in [web-app/README.md](web-app/README.md).
+
+## Run it
+
+Web app, the quick way (from the repo root):
+
+```bash
+docker compose up --build
+```
+
+Frontend on http://localhost:5173, API on http://localhost:8000/docs.
+
+Notebooks (dev setup):
+
+1. Install Miniconda (`winget install Anaconda.Miniconda3` on Windows).
+2. Clone the repo and open an Anaconda prompt in it.
+3. `conda env create -f environment.yml`, then `conda activate adi`.
+4. `nbstripout --install` and `nbdime config-git --enable`, so git plays nice with notebooks.
+5. Open `main.ipynb` in Jupyter or VS Code and run the cells in order.
+
+Notebook merge conflicts: run `nbdime mergetool` ([docs](https://nbdime.readthedocs.io/en/latest/)).
+
+## Who
+
+Project for *Programmazione di applicazioni Data Intensive*, University of Bologna, A.Y. 2025-2026.
+
+Made by Matteo Ceccarelli, Alessandro Porcheddu, Nicolas Tazzieri, Matteo Todeschi
 
 {`matteo.ceccarelli12`, `alessandro.porcheddu`, `nicolas.tazzieri`, `matteo.todeschi2`}@studio.unibo.it
-
-## Files
-- `main.ipynb`: contiene la parte principale del progetto
-- `calendar_feature_engineering.ipynb`: contiene i passaggi effettuati per estrarre i dati da calendars.csv
-
-## Web app
-Le istruzioni su come eseguire la web app sono presenti nella cartella web-app. Si può inoltre visualizzare una demo su [AirMl](https://airml.0xpuddu.com/dashboard) 
-
-## Setup per lo sviluppo
-0. Install **anaconda** `winget install Anaconda.Miniconda3`
-1. Clone repo
-2. Open anaconda prompt and navigate to project directory
-3. Setup virtual environment: `conda env create -f environment.yml`
-4. Activate virtual environment: `conda activate adi`
-5. Patch git to work with notebooks: `nbstripout --install`
-6. Activate nbdime: `nbdime config-git --enable`
-7. Open `main.ipynb` in Jupyter Notebook or VSCode and run cells sequentially.
-8. Profit
-
-### Merging
-To merge the notebook file run `nbdime mergetool`. Link to docs: https://nbdime.readthedocs.io/en/latest/
