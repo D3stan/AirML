@@ -17,6 +17,7 @@ Predicting the nightly price and the occupancy of Airbnb listings in Italian cit
 Web app, the quick way (from the repo root):
 
 ```bash
+docker network create dokploy-network  # once, the compose file expects it (it's what our server uses)
 docker compose up --build
 ```
 
